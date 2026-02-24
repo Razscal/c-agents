@@ -1,0 +1,15 @@
+{
+  "name": "C-Agent Hub",
+  "short_name": "C-Agent Hub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0078D4",
+  "theme_color": "#0078D4",
+  "icons": [
+    {
+      "src": "/static/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

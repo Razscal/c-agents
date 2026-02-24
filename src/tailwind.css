@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@theme {
+	/* CMC Blue Theme Override */
+	--color-blue-50: #e6f2ff;
+	--color-blue-100: #cce5ff;
+	--color-blue-200: #99cbff;
+	--color-blue-300: #66b0ff;
+	--color-blue-400: #3396ff;
+	--color-blue-500: #0078d4;
+	--color-blue-600: #0060a8;
+	--color-blue-700: #00487d;
+	--color-blue-800: #003052;
+	--color-blue-900: #001826;
+	--color-blue-950: #000c13;
+
+	/* Primary brand color */
+	--color-primary-500: #0078d4;
+	--color-primary-600: #0060a8;
+
+	/* Font Century Gothic */
+	--font-family-sans: 'Century Gothic', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+}
+
+@config '../tailwind.config.js';
+
+/* ========================================
+   CUSTOM STYLES FOR C-AGENT HUB
+   ======================================== */
+
+/* Sidebar Logo - Bigger and more beautiful */
+.sidebar-new-chat-icon {
+	width: 2.5rem !important; /* 40px - bigger */
+	height: 2.5rem !important; /* 40px - bigger */
+	border-radius: 0px !important; /* Square - no rounded corners */
+	box-shadow: 0 2px 8px rgba(0, 120, 212, 0.3) !important; /* Blue shadow */
+	border: 2px solid #0078d4 !important; /* Blue border */
+	object-fit: cover !important;
+}
+
+/* Header logo container */
+.sidebar-logo-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem !important;
+	height: 2.5rem !important;
+}
+
+/* Splash Screen Progress Bar */
+#splash-screen {
+	background: #0078d4 !important;
+}
+
+#progress-background {
+	display: block !important;
+	background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+#progress-bar {
+	display: block !important;
+	background: linear-gradient(90deg, #ffffff 0%, #e6f2ff 50%, #ffffff 100%) !important;
+	box-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Loading animation for progress bar */
+@keyframes progressAnimation {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+#progress-bar {
+	animation: progressAnimation 2s ease-in-out infinite;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentColor);
+	}
+}
+
+@layer base {
+	html,
+	pre {
+		font-family: 'Century Gothic', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+	}
+
+	pre {
+		white-space: pre-wrap;
+	}
+
+	button {
+		@apply cursor-pointer;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: theme(--color-gray-400);
+	}
+
+	input[type='checkbox'] {
+		@apply appearance-none size-3.5 align-middle bg-white border border-gray-300 rounded transition cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-800 dark:border-gray-600 self-center;
+		/* Override focus ring with CMC Blue */
+		--tw-ring-color: #0078d4 !important;
+		/* Center the custom mark */
+		display: inline-block;
+		position: relative;
+	}
+	input[type='checkbox']:checked {
+		@apply bg-blue-600 border-blue-600;
+		/* Override with CMC Blue */
+		background-color: #0078d4 !important;
+		border-color: #0078d4 !important;
+	}
+	input[type='checkbox']:after {
+		content: '';
+		display: block;
+		width: 100%;
+		height: 100%;
+		/* Hide by default */
+		opacity: 0;
+		transition: opacity 0.2s;
+		position: absolute;
+		top: 0;
+		left: 0;
+		pointer-events: none;
+		/* SVG checkmark as background image */
+		background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 8l3 3l5-5"/></svg>')
+			center/80% no-repeat;
+	}
+	input[type='checkbox']:checked:after {
+		opacity: 1;
+	}
+}
+
+@custom-variant hover (&:hover);

@@ -1,0 +1,9 @@
+model_list:
+  - model_name: gemini-1.5-flash
+    litellm_params:
+      model: gemini-1.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+
+general_settings:
+  master_key: 'sk-1234'
